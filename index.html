@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM Food & Consulting — Consulenza per la ristorazione | Matteo Muscatelli</title>
+
+<!-- ATTENZIONE: sostituisci "https://www.iltuosito.ch/" con il tuo dominio reale una volta acquistato -->
+<!-- SEO di base -->
+<meta name="description" content="Consulenza indipendente per la ristorazione in Svizzera e Italia: food cost, menu engineering, organizzazione, digitalizzazione e AI. Un metodo, un solo referente.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.iltuosito.ch/">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+
+<!-- Anteprime social (WhatsApp, Facebook, Instagram, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MM Food & Consulting">
+<meta property="og:title" content="MM Food & Consulting — Consulenza per la ristorazione">
+<meta property="og:description" content="Consulenza indipendente per la ristorazione: food cost, menu, organizzazione, digitalizzazione e intelligenza artificiale. Un solo referente, un metodo.">
+<meta property="og:image" content="https://www.iltuosito.ch/og-image.png">
+<meta property="og:url" content="https://www.iltuosito.ch/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="fr_FR">
+
+<!-- Anteprima Twitter/X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MM Food & Consulting — Consulenza per la ristorazione">
+<meta name="twitter:description" content="Consulenza indipendente per la ristorazione: food cost, menu, organizzazione, digitalizzazione e AI.">
+<meta name="twitter:image" content="https://www.iltuosito.ch/og-image.png">
+<style>
+  :root{
+    --bg: #0a0a0a;
+    --panel: #151515;
+    --gold: #d9b568;
+    --text: #f5f2ea;
+    --text-soft: #cfc9bd;
+    --line: rgba(217,181,104,0.30);
+    --serif: 'Didot', 'Big Caslon', Baskerville, 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+    --sans: 'Avenir Next', 'Century Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html, body{
+    background-color: var(--bg) !important;
+    min-height:100%;
+  }
+  body{
+    background-image: url("images/bg-watermark.png");
+    background-repeat: no-repeat;
+    background-position: center 380px;
+    background-size: 640px;
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight:400;
+    font-size:17px;
+    line-height:1.7;
+  }
+  h1,h2,h3{font-family:var(--serif); font-weight:400; color:var(--text);}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .container{max-width:1100px; margin:0 auto; padding:0 28px !important; box-sizing:border-box;}
+  .eyebrow{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--gold); font-weight:600; margin-bottom:14px; display:block;
+  }
+  .section{padding:70px 0;}
+  .section-lg{padding:100px 0;}
+  .divider{width:50px; height:2px; background:var(--gold); margin:20px 0;}
+  .btn{
+    display:inline-block; padding:15px 30px; border:1px solid var(--gold);
+    border-radius:3px; font-size:14px; letter-spacing:0.06em; color:var(--text);
+    background:transparent; cursor:pointer;
+  }
+  .btn.filled{background:var(--gold); color:#171310; border-color:var(--gold); font-weight:600;}
+
+  /* ===== HEADER ===== */
+  header{
+    background: var(--bg);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:100;
+    padding:16px 0;
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .logo-mark{display:flex; align-items:center; gap:12px; cursor:pointer;}
+  .logo-mark img{height:42px; width:auto;}
+  .logo-mark .brandname{font-family:var(--serif); font-size:17px; line-height:1.25;}
+  .logo-mark .brandname .sub{display:block; font-family:var(--sans); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-top:2px;}
+
+  .nav-links{display:flex; align-items:center; gap:30px; list-style:none;}
+  .nav-links a{font-size:14px; letter-spacing:0.03em; color:var(--text); cursor:pointer; padding-bottom:3px; border-bottom:2px solid transparent;}
+  .nav-links a.current{border-bottom-color:var(--gold); color:var(--gold);}
+
+  .nav-right{display:flex; align-items:center; gap:20px;}
+  .lang-toggle{display:flex; gap:10px; padding-left:16px; border-left:1px solid var(--line);}
+  .lang-btn{font-size:20px; cursor:pointer; opacity:0.4; line-height:1;}
+  .lang-btn.active{opacity:1;}
+
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px;}
+  .burger span{width:24px; height:2px; background:var(--text); display:block;}
+
+  .menu-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:250;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .menu-overlay.show{opacity:1; pointer-events:auto;}
+
+  .mobile-menu{
+    position:fixed; top:0; right:0; height:100%; width:280px; max-width:78vw;
+    background:var(--bg); border-left:1px solid var(--line); z-index:300;
+    padding:26px 26px 30px; overflow-y:auto;
+    transform:translateX(100%); transition:transform .32s ease;
+  }
+  .mobile-menu.open{transform:translateX(0);}
+  .menu-close{
+    display:flex; align-items:center; justify-content:center; width:34px; height:34px;
+    border:1px solid var(--line); border-radius:50%; color:var(--text); font-size:18px;
+    cursor:pointer; margin-bottom:34px;
+  }
+  .mobile-menu a{
+    display:block; padding:13px 4px; font-size:17px; color:var(--gold); font-weight:600;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+
+  @media (min-width:901px){
+    .mobile-menu, .menu-overlay{display:none !important;}
+  }
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* ===== PAGES ===== */
+  .page{display:none;}
+  .page.active-page{display:block;}
+
+  .page-hero{padding:56px 0 40px; border-bottom:1px solid var(--line);}
+  .page-hero h1{font-size:34px;}
+
+  /* ===== HOME HERO ===== */
+  .home-hero{padding:56px 0 80px;}
+  .hero-logo{height:150px; width:auto; margin:0 auto 34px; display:block;}
+  .home-hero h1{font-size:40px; line-height:1.25; margin-bottom:22px;}
+  .home-hero h1 .accent{color:var(--gold);}
+  .home-hero p.lead{font-size:18px; color:var(--text-soft); margin-bottom:10px; max-width:520px;}
+  .home-hero .note{font-size:14px; color:var(--gold); font-style:italic; margin-bottom:32px;}
+  .home-ctas{display:flex; flex-wrap:wrap; gap:14px;}
+
+  .home-features{padding:70px 0; border-top:1px solid var(--line);}
+  .hf-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:34px;}
+  .hf-num{font-family:var(--serif); font-size:32px; color:var(--gold); display:block; margin-bottom:10px;}
+  .hf-item h3{font-size:19px; margin-bottom:10px;}
+  .hf-item p{color:var(--text-soft); font-size:15px; margin-bottom:14px;}
+  .hf-item a{color:var(--gold); font-size:14px; font-weight:600; cursor:pointer;}
+
+  .home-cta-banner{
+    padding:60px 0 80px; border-top:1px solid var(--line); text-align:center;
+  }
+  .home-cta-banner h2{font-size:28px; margin-bottom:14px;}
+  .home-cta-banner p{color:var(--text-soft); font-size:16px; max-width:480px; margin:0 auto 26px;}
+
+  @media (max-width:760px){
+    .hf-grid{grid-template-columns:1fr; gap:36px;}
+  }
+
+  /* ===== CHI SONO ===== */
+  .about-text p{color:var(--text-soft); margin-bottom:16px; font-size:16.5px;}
+  .credentials{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .credential{font-size:13px; color:var(--text); background:var(--panel); border:1px solid var(--line); padding:9px 16px; border-radius:18px;}
+  .quote-box{
+    margin-top:40px; border-left:3px solid var(--gold); padding:18px 0 18px 24px; background:var(--panel);
+    padding:24px 28px;
+  }
+  .quote-box p{font-family:var(--serif); font-style:italic; font-size:19px; color:var(--text); margin:0;}
+  .quote-box span{display:block; margin-top:14px; font-family:var(--sans); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-style:normal;}
+
+  /* ===== METODO ===== */
+  .metodo-intro{color:var(--text-soft); max-width:640px; margin-bottom:50px; font-size:16.5px;}
+  .metodo-item{display:flex; gap:26px; padding:28px 0; border-top:1px solid var(--line);}
+  .metodo-item:last-child{border-bottom:1px solid var(--line);}
+  .metodo-num{font-family:var(--serif); font-size:34px; color:var(--gold); min-width:56px;}
+  .metodo-item h3{font-size:21px; margin-bottom:8px;}
+  .metodo-item p{color:var(--text-soft); font-size:16px;}
+
+  .valori-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:30px; margin-top:20px;}
+  .valore h3{font-size:18px; margin-bottom:8px;}
+  .valore p{color:var(--text-soft); font-size:15px;}
+
+  /* ===== SERVIZI ===== */
+  .servizi-intro{color:var(--text-soft); max-width:640px; margin-bottom:44px; font-size:16.5px;}
+  .servizio-card{background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:30px 28px; margin-bottom:18px;}
+  .servizio-card h3{font-size:22px; margin-bottom:14px; color:var(--gold);}
+  .servizio-card p{color:var(--text-soft); font-size:16px;}
+  .servizio-card ul{list-style:none; margin:0;}
+  .servizio-card li{position:relative; padding-left:22px; margin-bottom:11px; color:var(--text-soft); font-size:16px;}
+  .servizio-card li:last-child{margin-bottom:0;}
+  .servizio-card li::before{content:'—'; position:absolute; left:0; color:var(--gold);}
+  .note-box{
+    margin-top:36px; background:var(--panel); border:1px solid var(--gold); border-radius:4px;
+    padding:22px 26px;
+  }
+  .note-box p{color:var(--text-soft); font-size:14.5px; line-height:1.7;}
+  .note-box strong{color:var(--text);}
+
+  /* ===== FAQ ===== */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:22px 2px; cursor:pointer; font-size:17.5px; color:var(--text); font-weight:600;
+  }
+  .faq-icon{color:var(--gold); font-size:22px; flex-shrink:0;}
+  .faq-a{display:none; padding:0 2px 22px;}
+  .faq-a.open{display:block;}
+  .faq-a p{color:var(--text-soft); font-size:15.5px;}
+
+  /* ===== CONTATTI ===== */
+  .contatti-intro{color:var(--text-soft); margin-bottom:30px; font-size:16.5px; max-width:480px;}
+  .contact-card{
+    display:flex; align-items:center; gap:16px; padding:20px 22px; background:var(--panel);
+    border:1px solid var(--line); border-radius:4px; margin-bottom:14px;
+  }
+  .contact-icon{
+    width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); display:flex;
+    align-items:center; justify-content:center; font-size:18px; color:var(--gold); flex-shrink:0;
+  }
+  .clabel{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-soft); display:block;}
+  .cvalue{font-size:17px; color:var(--text); display:block; margin-top:2px;}
+  .info-line{color:var(--text-soft); font-size:15px; margin-top:26px;}
+  .info-line strong{color:var(--text);}
+
+  /* ===== FOOTER ===== */
+  footer{padding:50px 0 30px; border-top:1px solid var(--line); margin-top:60px;}
+  .footer-logo img{height:56px; margin-bottom:20px;}
+  .footer-cols{display:flex; justify-content:space-between; flex-wrap:nowrap; gap:20px; margin-bottom:40px;}
+  .footer-col{min-width:0;}
+  .footer-col-left{text-align:left;}
+  .footer-col-right{text-align:right;}
+  .footer-col .cvalue, .footer-col p, .footer-col a{word-break:break-word;}
+  .footer-col h4{font-size:13px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:14px;}
+  .footer-col a, .footer-col p{display:block; color:var(--text-soft); font-size:14.5px; margin-bottom:8px; cursor:pointer;}
+  .footer-bottom{border-top:1px solid var(--line); padding-top:20px; color:var(--text-soft); font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+
+
+  @media (max-width:640px){
+    .valori-grid{grid-template-columns:1fr;}
+    .home-hero h1{font-size:32px;}
+    body{background-size:420px; background-position:center 340px;}
+    .container{padding:0 22px !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo-mark" data-target="home" role="link" tabindex="0" aria-label="Home">
+        <img src="images/logo-mark.png" alt="MM Food & Consulting">
+        <div class="brandname">Matteo Muscatelli<span class="sub">Food &amp; Consulting</span></div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#chi-siamo" data-target="chi-siamo" data-lang="it">Chi sono</a><a href="#chi-siamo" data-target="chi-siamo" data-lang="fr">Qui suis-je</a></li>
+        <li><a href="#metodo" data-target="metodo" data-lang="it">Metodo</a><a href="#metodo" data-target="metodo" data-lang="fr">Méthode</a></li>
+        <li><a href="#servizi" data-target="servizi" data-lang="it">Servizi</a><a href="#servizi" data-target="servizi" data-lang="fr">Services</a></li>
+        <li><a href="https://mmfoodconsultinggestionemagazino.netlify.app/" target="_blank" rel="noopener noreferrer" data-lang="it">Dispensa</a><a href="https://mmfoodconsultinggestionemagazino.netlify.app/" target="_blank" rel="noopener noreferrer" data-lang="fr">Dispensa</a></li>
+        <li><a href="#faq" data-target="faq" data-lang="it">Domande</a><a href="#faq" data-target="faq" data-lang="fr">Questions</a></li>
+        <li><a href="#contatti" data-target="contatti" data-lang="it">Contatti</a><a href="#contatti" data-target="contatti" data-lang="fr">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <span class="lang-btn active" data-set-lang="it" title="Italiano" role="button" tabindex="0" aria-pressed="true">🇮🇹</span>
+          <span class="lang-btn" data-set-lang="fr" title="Français" role="button" tabindex="0" aria-pressed="false">🇫🇷</span>
+        </div>
+        <div class="burger" id="burger" role="button" tabindex="0" aria-label="Apri menu" aria-expanded="false"><span></span><span></span><span></span></div>
+      </div>
+    </nav>
+  </div>
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="menu-close" id="menuClose" role="button" tabindex="0" aria-label="Chiudi menu">✕</div>
+    <a href="#home" data-target="home" data-lang="it">Home</a><a href="#home" data-target="home" data-lang="fr">Accueil</a>
+    <a href="#chi-siamo" data-target="chi-siamo" data-lang="it">Chi sono</a><a href="#chi-siamo" data-target="chi-siamo" data-lang="fr">Qui suis-je</a>
+    <a href="#metodo" data-target="metodo" data-lang="it">Metodo</a><a href="#metodo" data-target="metodo" data-lang="fr">Méthode</a>
+    <a href="#servizi" data-target="servizi" data-lang="it">Servizi</a><a href="#servizi" data-target="servizi" data-lang="fr">Services</a>
+    <a href="https://mmfoodconsultinggestionemagazino.netlify.app/" target="_blank" rel="noopener noreferrer" data-lang="it">Gestionale Dispensa</a><a href="https://mmfoodconsultinggestionemagazino.netlify.app/" target="_blank" rel="noopener noreferrer" data-lang="fr">Gestionale Dispensa</a>
+    <a href="#faq" data-target="faq" data-lang="it">Domande frequenti</a><a href="#faq" data-target="faq" data-lang="fr">Questions fréquentes</a>
+    <a href="#contatti" data-target="contatti" data-lang="it">Contatti</a><a href="#contatti" data-target="contatti" data-lang="fr">Contact</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page active-page" id="page-home">
+  <div class="container home-hero">
+    <img class="hero-logo" src="images/logo-full.png" alt="MM Food & Consulting">
+
+    <span class="eyebrow" data-lang="it">Consulenza indipendente per la ristorazione</span>
+    <span class="eyebrow" data-lang="fr">Conseil indépendant pour la restauration</span>
+
+    <h1 data-lang="it">Decisioni più <span class="accent">lucide</span>,<br>per attività più <span class="accent">solide</span>.</h1>
+    <h1 data-lang="fr">Des décisions plus <span class="accent">lucides</span>,<br>pour des activités plus <span class="accent">solides</span>.</h1>
+
+    <p class="lead" data-lang="it">Consulenza su misura per la ristorazione:<br>food cost, menu, organizzazione, digitalizzazione e intelligenza artificiale.</p>
+    <p class="lead" data-lang="fr">Conseil sur mesure pour la restauration :<br>food cost, menus, organisation, digitalisation et intelligence artificielle.</p>
+
+    <p class="note" data-lang="it">Un solo referente, un metodo, un percorso costruito sulla vostra realtà.</p>
+    <p class="note" data-lang="fr">Un seul interlocuteur, une méthode, un parcours construit sur votre réalité.</p>
+
+    <div class="home-ctas">
+      <a class="btn filled" href="#contatti" data-target="contatti" data-lang="it">Richiedi un incontro</a>
+      <a class="btn filled" href="#contatti" data-target="contatti" data-lang="fr">Demander un rendez-vous</a>
+      <a class="btn" href="#servizi" data-target="servizi" data-lang="it">Scopri i servizi</a>
+      <a class="btn" href="#servizi" data-target="servizi" data-lang="fr">Découvrir les services</a>
+    </div>
+  </div>
+
+  <div class="home-features">
+    <div class="container">
+      <div class="hf-grid">
+        <div class="hf-item">
+          <span class="hf-num">01</span>
+          <h3 data-lang="it">Un metodo in 5 fasi</h3>
+          <h3 data-lang="fr">Une méthode en 5 étapes</h3>
+          <p data-lang="it">Motivazione, misurazione, metodo, miglioramento, mantenimento: un percorso ripetibile pensato per ridurre il rischio di decisioni sbagliate.</p>
+          <p data-lang="fr">Motivation, mesure, méthode, amélioration, maintien : un parcours répétable pensé pour réduire le risque de mauvaises décisions.</p>
+          <a href="#metodo" data-target="metodo" data-lang="it">Scopri il metodo →</a>
+          <a href="#metodo" data-target="metodo" data-lang="fr">Découvrir la méthode →</a>
+        </div>
+        <div class="hf-item">
+          <span class="hf-num">02</span>
+          <h3 data-lang="it">Quattro aree, un solo referente</h3>
+          <h3 data-lang="fr">Quatre domaines, un seul interlocuteur</h3>
+          <p data-lang="it">Ristorazione, servizi professionali, innovazione e AI, informatica: competenze diverse coordinate senza dover gestire più fornitori.</p>
+          <p data-lang="fr">Restauration, services professionnels, innovation et IA, informatique : des compétences différentes coordonnées sans gérer plusieurs prestataires.</p>
+          <a href="#servizi" data-target="servizi" data-lang="it">Vedi i servizi →</a>
+          <a href="#servizi" data-target="servizi" data-lang="fr">Voir les services →</a>
+        </div>
+        <div class="hf-item">
+          <span class="hf-num">03</span>
+          <h3 data-lang="it">12 anni di esperienza sul campo</h3>
+          <h3 data-lang="fr">12 ans d'expérience de terrain</h3>
+          <p data-lang="it">Non solo teoria: cucine gestite, menu redatti, fornitori coordinati. Un know-how nato in cucina, oggi al servizio della vostra attività.</p>
+          <p data-lang="fr">Pas seulement de la théorie : cuisines gérées, menus rédigés, fournisseurs coordonnés. Un savoir-faire né en cuisine, aujourd'hui au service de votre activité.</p>
+          <a href="#chi-siamo" data-target="chi-siamo" data-lang="it">Chi sono →</a>
+          <a href="#chi-siamo" data-target="chi-siamo" data-lang="fr">Qui suis-je →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-cta-banner">
+    <div class="container">
+      <h2 data-lang="it">Parliamo del vostro progetto.</h2>
+      <h2 data-lang="fr">Parlons de votre projet.</h2>
+      <p data-lang="it">Un primo incontro conoscitivo per capire davvero di cosa avete bisogno, prima di qualunque preventivo.</p>
+      <p data-lang="fr">Une première rencontre pour vraiment comprendre vos besoins, avant tout devis.</p>
+      <a class="btn filled" href="#contatti" data-target="contatti" data-lang="it">Scrivimi</a>
+      <a class="btn filled" href="#contatti" data-target="contatti" data-lang="fr">Écrivez-moi</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHI SONO ============ -->
+<section class="page" id="page-chi-siamo">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-lang="it">Chi sono</span>
+      <span class="eyebrow" data-lang="fr">Qui suis-je</span>
+      <h1 data-lang="it">Matteo Muscatelli</h1>
+      <h1 data-lang="fr">Matteo Muscatelli</h1>
+    </div>
+  </div>
+  <div class="section container about-text">
+    <p data-lang="it">Porto nel mio lavoro 12 anni di esperienza diretta nel settore della ristorazione, di cui 6 come chef e consulente gestionale: cucine gestite, menu redatti, food cost controllato, rapporti costruiti con decine di fornitori e brigate coordinate sul campo.</p>
+    <p data-lang="it">Una condizione di salute riconosciuta non mi permette più di lavorare direttamente ai fornelli. Ho scelto di trasformare questa esperienza pratica in un servizio di consulenza concreto, mettendo a disposizione un know-how maturato sul campo, non solo sui libri.</p>
+    <p data-lang="it">Non propongo soluzioni standard: ascolto, analizzo il contesto reale e costruisco un percorso su misura. Quando una richiesta non è la scelta migliore per voi, ve lo dico con chiarezza, anche se significa rinunciare a un incarico.</p>
+
+    <p data-lang="fr">J'apporte à mon travail 12 années d'expérience directe dans la restauration, dont 6 comme chef et consultant en gestion : cuisines gérées, menus rédigés, food cost maîtrisé, relations construites avec des dizaines de fournisseurs et brigades coordonnées sur le terrain.</p>
+    <p data-lang="fr">Une condition de santé reconnue ne me permet plus de travailler directement aux fourneaux. J'ai choisi de transformer cette expérience pratique en un service de conseil concret, en mettant à disposition un savoir-faire acquis sur le terrain, pas seulement dans les livres.</p>
+    <p data-lang="fr">Je ne propose pas de solutions standardisées : j'écoute, j'analyse le contexte réel et je construis un parcours sur mesure. Lorsqu'une demande n'est pas le bon choix pour vous, je le dis clairement, même si cela signifie renoncer à un mandat.</p>
+
+    <div class="credentials">
+      <span class="credential" data-lang="it">Diploma alberghiero</span>
+      <span class="credential" data-lang="fr">Diplôme hôtelier</span>
+      <span class="credential" data-lang="it">Attestato SAB</span>
+      <span class="credential" data-lang="fr">Attestation SAB</span>
+      <span class="credential" data-lang="it">HACCP &amp; sicurezza alimentare</span>
+      <span class="credential" data-lang="fr">HACCP &amp; sécurité alimentaire</span>
+      <span class="credential" data-lang="it">CFC svizzero</span>
+      <span class="credential" data-lang="fr">CFC suisse</span>
+      <span class="credential" data-lang="it">ECDL Advanced</span>
+      <span class="credential" data-lang="fr">ECDL Advanced</span>
+    </div>
+
+    <div class="quote-box">
+      <p data-lang="it">Ascoltare prima di proporre. Analizzare prima di decidere. Dire la verità, anche quando è difficile.</p>
+      <p data-lang="fr">Écouter avant de proposer. Analyser avant de décider. Dire la vérité, même quand c'est difficile.</p>
+      <span data-lang="it">Il Patto MM</span>
+      <span data-lang="fr">Le Pacte MM</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METODO ============ -->
+<section class="page" id="page-metodo">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-lang="it">Come lavoro</span>
+      <span class="eyebrow" data-lang="fr">Comment je travaille</span>
+      <h1 data-lang="it">Il Metodo MM®</h1>
+      <h1 data-lang="fr">La Méthode MM®</h1>
+    </div>
+  </div>
+  <div class="section container">
+    <p class="metodo-intro" data-lang="it">Non una procedura rigida, ma un modo di affrontare ogni progetto con ordine e responsabilità: cinque fasi collegate tra loro, pensate per ridurre il rischio di decisioni sbagliate.</p>
+    <p class="metodo-intro" data-lang="fr">Pas une procédure rigide, mais une manière d'aborder chaque projet avec ordre et responsabilité : cinq étapes liées entre elles, pensées pour réduire le risque de mauvaises décisions.</p>
+
+    <div class="metodo-item">
+      <span class="metodo-num">01</span>
+      <div>
+        <h3 data-lang="it">Motivazione</h3><h3 data-lang="fr">Motivation</h3>
+        <p data-lang="it">Capire il vero motivo della richiesta e l'obiettivo reale del progetto, prima di qualunque proposta.</p>
+        <p data-lang="fr">Comprendre la vraie raison de la demande et l'objectif réel du projet, avant toute proposition.</p>
+      </div>
+    </div>
+    <div class="metodo-item">
+      <span class="metodo-num">02</span>
+      <div>
+        <h3 data-lang="it">Misurazione</h3><h3 data-lang="fr">Mesure</h3>
+        <p data-lang="it">Raccogliere informazioni, osservare il contesto, analizzare dati, criticità e opportunità.</p>
+        <p data-lang="fr">Recueillir les informations, observer le contexte, analyser les données, les points critiques et les opportunités.</p>
+      </div>
+    </div>
+    <div class="metodo-item">
+      <span class="metodo-num">03</span>
+      <div>
+        <h3 data-lang="it">Metodo</h3><h3 data-lang="fr">Méthode</h3>
+        <p data-lang="it">Costruire un percorso sulla vostra realtà, adattando gli strumenti alle esigenze specifiche.</p>
+        <p data-lang="fr">Concevoir un parcours construit sur votre réalité, en adaptant les outils à vos besoins spécifiques.</p>
+      </div>
+    </div>
+    <div class="metodo-item">
+      <span class="metodo-num">04</span>
+      <div>
+        <h3 data-lang="it">Miglioramento</h3><h3 data-lang="fr">Amélioration</h3>
+        <p data-lang="it">Realizzare interventi capaci di produrre un cambiamento concreto e misurabile nel tempo.</p>
+        <p data-lang="fr">Mettre en œuvre des actions capables de produire un changement concret et mesurable dans le temps.</p>
+      </div>
+    </div>
+    <div class="metodo-item">
+      <span class="metodo-num">05</span>
+      <div>
+        <h3 data-lang="it">Mantenimento</h3><h3 data-lang="fr">Maintien</h3>
+        <p data-lang="it">Restare un punto di riferimento anche dopo la conclusione dell'incarico, accompagnando l'evoluzione del progetto.</p>
+        <p data-lang="fr">Rester un point de repère même après la fin du mandat, en accompagnant l'évolution du projet.</p>
+      </div>
+    </div>
+
+    <div class="valori-grid">
+      <div class="valore">
+        <div class="divider"></div>
+        <h3 data-lang="it">Responsabilità</h3><h3 data-lang="fr">Responsabilité</h3>
+        <p data-lang="it">Ogni consiglio può influenzare una decisione importante. Lo tratto con la serietà che merita.</p>
+        <p data-lang="fr">Chaque conseil peut influencer une décision importante. Je le traite avec le sérieux qu'il mérite.</p>
+      </div>
+      <div class="valore">
+        <div class="divider"></div>
+        <h3 data-lang="it">Trasparenza</h3><h3 data-lang="fr">Transparence</h3>
+        <p data-lang="it">Dico la verità anche quando è scomoda, anziché promettere ciò che si vorrebbe sentire.</p>
+        <p data-lang="fr">Je dis la vérité même quand elle est difficile, plutôt que de promettre ce que l'on voudrait entendre.</p>
+      </div>
+      <div class="valore">
+        <div class="divider"></div>
+        <h3 data-lang="it">Metodo</h3><h3 data-lang="fr">Méthode</h3>
+        <p data-lang="it">Nessuna soluzione standard: ogni percorso è costruito sulla realtà specifica del cliente.</p>
+        <p data-lang="fr">Aucune solution standard : chaque parcours est construit sur la réalité spécifique du client.</p>
+      </div>
+      <div class="valore">
+        <div class="divider"></div>
+        <h3 data-lang="it">Continuità</h3><h3 data-lang="fr">Continuité</h3>
+        <p data-lang="it">La relazione non finisce con il progetto: resto un punto di riferimento nel tempo.</p>
+        <p data-lang="fr">La relation ne s'arrête pas au projet : je reste un point de repère dans la durée.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIZI ============ -->
+<section class="page" id="page-servizi">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-lang="it">Cosa faccio</span>
+      <span class="eyebrow" data-lang="fr">Ce que je fais</span>
+      <h1 data-lang="it">Servizi</h1>
+      <h1 data-lang="fr">Services</h1>
+    </div>
+  </div>
+  <div class="section container">
+    <p class="servizi-intro" data-lang="it">Quattro aree integrate, coordinate da un solo referente: meno tempo perso a coordinare fornitori diversi, più coerenza nei risultati.</p>
+    <p class="servizi-intro" data-lang="fr">Quatre domaines intégrés, coordonnés par un seul interlocuteur : moins de temps perdu à coordonner différents prestataires, plus de cohérence dans les résultats.</p>
+
+    <div class="servizio-card">
+      <h3 data-lang="it">Consulenza per la ristorazione</h3>
+      <h3 data-lang="fr">Conseil pour la restauration</h3>
+      <ul data-lang="it">
+        <li>Apertura e sviluppo di locali</li>
+        <li>Food cost e menu engineering</li>
+        <li>Organizzazione della cucina</li>
+        <li>Gestione dei fornitori</li>
+        <li>Formazione del personale e formazione HACCP</li>
+        <li>Supporto operativo continuo</li>
+      </ul>
+      <ul data-lang="fr">
+        <li>Ouverture et développement d'établissements</li>
+        <li>Food cost et menu engineering</li>
+        <li>Organisation de la cuisine</li>
+        <li>Gestion des fournisseurs</li>
+        <li>Formation du personnel et formation HACCP</li>
+        <li>Support opérationnel continu</li>
+      </ul>
+    </div>
+    <div class="servizio-card">
+      <h3 data-lang="it">Servizi professionali</h3>
+      <h3 data-lang="fr">Services professionnels</h3>
+      <ul data-lang="it">
+        <li>Traduzioni</li>
+        <li>Redazione curriculum vitae</li>
+        <li>Supporto amministrativo</li>
+        <li>Organizzazione documentale</li>
+      </ul>
+      <ul data-lang="fr">
+        <li>Traductions</li>
+        <li>Rédaction de CV</li>
+        <li>Support administratif</li>
+        <li>Organisation documentaire</li>
+      </ul>
+    </div>
+    <div class="servizio-card">
+      <h3 data-lang="it">Innovazione e intelligenza artificiale</h3>
+      <h3 data-lang="fr">Innovation et intelligence artificielle</h3>
+      <ul data-lang="it">
+        <li>Digitalizzazione dei processi</li>
+        <li>Automazione</li>
+        <li>Consulenza sull'adozione di strumenti AI</li>
+        <li>Investimenti tecnologici</li>
+      </ul>
+      <ul data-lang="fr">
+        <li>Digitalisation des processus</li>
+        <li>Automatisation</li>
+        <li>Conseil sur l'adoption d'outils IA</li>
+        <li>Investissements technologiques</li>
+      </ul>
+    </div>
+    <div class="servizio-card">
+      <h3 data-lang="it">Servizi informatici</h3>
+      <h3 data-lang="fr">Services informatiques</h3>
+      <ul data-lang="it">
+        <li>Assistenza tecnica</li>
+        <li>Configurazione PC e smartphone</li>
+        <li>Recupero dati</li>
+        <li>Ottimizzazione dei sistemi</li>
+        <li>Installazione software</li>
+      </ul>
+      <ul data-lang="fr">
+        <li>Assistance technique</li>
+        <li>Configuration PC et smartphone</li>
+        <li>Récupération de données</li>
+        <li>Optimisation des systèmes</li>
+        <li>Installation de logiciels</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <p data-lang="it"><strong>Le tariffe non sono standard.</strong><br><br>Ogni percorso comincia con un incontro conoscitivo a pagamento (tariffa fissa e contenuta, CHF 100–150 a giornata, a copertura di trasferta e tempo dedicato all'ascolto della vostra idea). Solo dopo aver definito insieme l'obiettivo reale del progetto viene presentato un preventivo per la fase di realizzazione.</p>
+      <p data-lang="fr"><strong>Les tarifs ne sont pas standardisés.</strong><br><br>Chaque parcours commence par une rencontre payante (tarif fixe et contenu, CHF 100–150 par jour, couvrant le déplacement et le temps consacré à l'écoute de votre idée). Ce n'est qu'après avoir défini ensemble l'objectif réel du projet qu'un devis est présenté pour la phase de réalisation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="page" id="page-faq">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-lang="it">Domande frequenti</span>
+      <span class="eyebrow" data-lang="fr">Questions fréquentes</span>
+      <h1 data-lang="it">Le domande più comuni</h1>
+      <h1 data-lang="fr">Les questions les plus fréquentes</h1>
+    </div>
+  </div>
+  <div class="section container">
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span data-lang="it">Come funziona una prima consulenza?</span><span data-lang="fr">Comment se déroule une première consultation ?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a">
+        <p data-lang="it">Si parte con un incontro conoscitivo a pagamento (tariffa fissa di CHF 100–150 a giornata, a copertura di trasferta e tempo dedicato all'ascolto), non un semplice preventivo gratuito. Solo dopo aver capito davvero l'obiettivo vi presento un preventivo su misura per la realizzazione.</p>
+        <p data-lang="fr">On commence par une rencontre payante (tarif fixe de CHF 100–150 par jour, couvrant le déplacement et le temps d'écoute), pas un simple devis gratuit. Ce n'est qu'après avoir vraiment compris l'objectif que je vous présente un devis sur mesure pour la réalisation.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span data-lang="it">In quali zone operate?</span><span data-lang="fr">Dans quelles zones intervenez-vous ?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a">
+        <p data-lang="it">Lavoro in Svizzera, in Italia e con clienti internazionali tramite consulenze da remoto.</p>
+        <p data-lang="fr">Je travaille en Suisse, en Italie et avec des clients internationaux via des consultations à distance.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span data-lang="it">Quanto costa una consulenza?</span><span data-lang="fr">Combien coûte une consultation ?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a">
+        <p data-lang="it">Ogni progetto è diverso: dopo l'incontro conoscitivo iniziale (a pagamento) ricevete un preventivo calibrato sulla complessità reale del lavoro, non su un listino standard.</p>
+        <p data-lang="fr">Chaque projet est différent : après la rencontre initiale (payante), vous recevez un devis calibré sur la complexité réelle du travail, pas sur un tarif standard.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span data-lang="it">Posso richiedere solo un servizio specifico?</span><span data-lang="fr">Puis-je demander un service spécifique uniquement ?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a">
+        <p data-lang="it">Sì. Le quattro aree di servizio possono essere richieste singolarmente o combinate, in base alle vostre necessità reali.</p>
+        <p data-lang="fr">Oui. Les quatre domaines de service peuvent être demandés individuellement ou combinés, selon vos besoins réels.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span data-lang="it">Cosa succede se il progetto non è fattibile?</span><span data-lang="fr">Que se passe-t-il si le projet n'est pas réalisable ?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a">
+        <p data-lang="it">Ve lo dico con chiarezza, anche se significa non proseguire con l'incarico. Preferisco la vostra fiducia a un progetto accettato per convenienza.</p>
+        <p data-lang="fr">Je vous le dis clairement, même si cela signifie ne pas poursuivre le mandat. Je préfère votre confiance à un projet accepté par convenance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATTI ============ -->
+<section class="page" id="page-contatti">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-lang="it">Parliamone</span>
+      <span class="eyebrow" data-lang="fr">Parlons-en</span>
+      <h1 data-lang="it">Iniziamo con un confronto</h1>
+      <h1 data-lang="fr">Commençons par un échange</h1>
+    </div>
+  </div>
+  <div class="section container">
+    <p class="contatti-intro" data-lang="it">Scrivetemi una email o su WhatsApp per fissare un primo incontro conoscitivo.<br><br>Vi risponderò personalmente.</p>
+    <p class="contatti-intro" data-lang="fr">Écrivez-moi par e-mail ou sur WhatsApp pour fixer une première rencontre. Je vous répondrai personnellement.</p>
+
+    <a class="contact-card" href="mailto:food.consulting.mm@gmail.com" target="_blank" rel="noopener noreferrer">
+      <div class="contact-icon">✉</div>
+      <div>
+        <span class="clabel" data-lang="it">Email</span><span class="clabel" data-lang="fr">E-mail</span>
+        <span class="cvalue">food.consulting.mm@gmail.com</span>
+      </div>
+    </a>
+    <a class="contact-card" id="waLink" href="#" target="_blank" rel="noopener noreferrer">
+      <div class="contact-icon">📱</div>
+      <div>
+        <span class="clabel">WhatsApp</span>
+        <span class="cvalue" data-lang="it">Scrivimi in chat</span><span class="cvalue" data-lang="fr">Écrivez-moi</span>
+      </div>
+    </a>
+    <a class="contact-card" href="https://instagram.com/mm_foodconsulting" target="_blank" rel="noopener noreferrer">
+      <div class="contact-icon">◎</div>
+      <div>
+        <span class="clabel">Instagram</span>
+        <span class="cvalue">@mm_foodconsulting</span>
+      </div>
+    </a>
+
+    <p class="info-line">
+      <span data-lang="it"><strong>Sede:</strong> Sion (VS), Svizzera — attivo anche in Italia e da remoto.</span>
+      <span data-lang="fr"><strong>Siège :</strong> Sion (VS), Suisse — actif aussi en Italie et à distance.</span>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo"><img src="images/logo-mark.png" alt="MM Food & Consulting"></div>
+    <div class="footer-cols">
+      <div class="footer-col footer-col-left">
+        <h4 data-lang="it">Naviga</h4><h4 data-lang="fr">Navigation</h4>
+        <a href="#chi-siamo" data-target="chi-siamo" data-lang="it">Chi sono</a><a href="#chi-siamo" data-target="chi-siamo" data-lang="fr">Qui suis-je</a>
+        <a href="#metodo" data-target="metodo" data-lang="it">Metodo</a><a href="#metodo" data-target="metodo" data-lang="fr">Méthode</a>
+        <a href="#servizi" data-target="servizi" data-lang="it">Servizi</a><a href="#servizi" data-target="servizi" data-lang="fr">Services</a>
+        <a href="#faq" data-target="faq" data-lang="it">Domande</a><a href="#faq" data-target="faq" data-lang="fr">Questions</a>
+      </div>
+      <div class="footer-col footer-col-right">
+        <h4 data-lang="it">Contatti</h4><h4 data-lang="fr">Contact</h4>
+        <p>food.consulting.mm@gmail.com</p>
+        <p data-lang="it">Sion (VS), Svizzera</p><p data-lang="fr">Sion (VS), Suisse</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MM Food & Consulting® — Matteo Muscatelli</span>
+      <span data-lang="it">Tutti i diritti riservati</span><span data-lang="fr">Tous droits réservés</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  var WHATSAPP_NUMBER = "41783165086";
+  var waUrl = "https://wa.me/" + WHATSAPP_NUMBER;
+  document.getElementById('waLink').href = waUrl;
+
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var menuOverlay = document.getElementById('menuOverlay');
+  var menuClose = document.getElementById('menuClose');
+  function openMenu(){ mobileMenu.classList.add('open'); menuOverlay.classList.add('show'); burger.setAttribute('aria-expanded','true'); }
+  function closeMenu(){ mobileMenu.classList.remove('open'); menuOverlay.classList.remove('show'); burger.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  menuOverlay.addEventListener('click', closeMenu);
+
+  function onKeyActivate(el, handler){
+    el.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); handler(e); }
+    });
+  }
+  onKeyActivate(burger, openMenu);
+  onKeyActivate(menuClose, closeMenu);
+
+  function showPage(target){
+    var pages = document.querySelectorAll('.page');
+    for(var i=0;i<pages.length;i++){ pages[i].classList.remove('active-page'); }
+    var el = document.getElementById('page-' + target);
+    if(el){ el.classList.add('active-page'); }
+    window.scrollTo(0,0);
+    var links = document.querySelectorAll('.nav-links a');
+    for(var j=0;j<links.length;j++){ links[j].classList.toggle('current', links[j].dataset.target === target); }
+    closeMenu();
+  }
+  var targets = document.querySelectorAll('[data-target]');
+  for(var k=0;k<targets.length;k++){
+    targets[k].addEventListener('click', function(e){
+      e.preventDefault();
+      showPage(this.dataset.target);
+    });
+  }
+  onKeyActivate(document.querySelector('.logo-mark'), function(){ showPage('home'); });
+
+  var langBtns = document.querySelectorAll('.lang-btn');
+  function setLang(lang){
+    var els = document.querySelectorAll('[data-lang]');
+    for(var i=0;i<els.length;i++){
+      els[i].style.display = (els[i].getAttribute('data-lang') === lang) ? '' : 'none';
+    }
+    for(var j=0;j<langBtns.length;j++){
+      var isActive = langBtns[j].dataset.setLang === lang;
+      langBtns[j].classList.toggle('active', isActive);
+      langBtns[j].setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    }
+    document.documentElement.lang = lang;
+  }
+  for(var m=0;m<langBtns.length;m++){
+    langBtns[m].addEventListener('click', function(){ setLang(this.dataset.setLang); });
+    onKeyActivate(langBtns[m], function(){ setLang(this.dataset.setLang); }.bind(langBtns[m]));
+  }
+  setLang('it');
+
+  var faqItems = document.querySelectorAll('.faq-item');
+  for(var n=0;n<faqItems.length;n++){
+    (function(item){
+      var q = item.querySelector('.faq-q');
+      var a = item.querySelector('.faq-a');
+      var icon = item.querySelector('.faq-icon');
+      function toggle(){
+        var isOpen = a.classList.contains('open');
+        var allA = document.querySelectorAll('.faq-a');
+        var allQ = document.querySelectorAll('.faq-q');
+        var allIcon = document.querySelectorAll('.faq-icon');
+        for(var x=0;x<allA.length;x++){ allA[x].classList.remove('open'); }
+        for(var x=0;x<allQ.length;x++){ allQ[x].setAttribute('aria-expanded','false'); }
+        for(var x=0;x<allIcon.length;x++){ allIcon[x].textContent = '+'; }
+        if(!isOpen){ a.classList.add('open'); q.setAttribute('aria-expanded','true'); icon.textContent = '−'; }
+      }
+      q.addEventListener('click', toggle);
+      onKeyActivate(q, toggle);
+    })(faqItems[n]);
+  }
+</script>
+
+</body>
+</html>
